@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <title>Jay's Restaurant | Complete Multi-Page Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fdf8ed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+            color: #2d2a24;
+        }
+
+        .main-header {
+            background: #fff6e8;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 20px 40px;
+            border-bottom: 3px solid #d97706;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h1 {
+            color: #b45309;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            color: #d97706;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #7c4a2a;
+            font-size: 0.95rem;
+            padding: 8px 0;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: #ea580c;
+            border-bottom: 2px solid #f59e0b;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+            padding: 30px 35px;
+            min-height: 500px;
+        }
+
+        .btn-order {
+            background: #f59e0b;
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .btn-order:hover {
+            background: #d97706;
+        }
+
+        .global-footer {
+            background: #2c2a27;
+            color: #fde68a;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+            font-size: 0.85rem;
+        }
+
+        .social-footer span {
+            background: #4a3b2c;
+            padding: 5px 14px;
+            border-radius: 30px;
+            margin: 0 6px;
+            display: inline-block;
+            color: #ffedd5;
+        }
+
+        .hero {
+            background: linear-gradient(115deg, #fff1e6, #ffedd5);
+            padding: 25px;
+            border-radius: 28px;
+            margin: 20px 0;
+        }
+
+        .two-col {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .text-col {
+            flex: 2;
+        }
+
+        .img-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .img-placeholder {
+            background: #feedb7;
+            height: 100px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #78350f;
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .product-card {
+            flex: 1;
+            min-width: 200px;
+            background: #fefce8;
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #fde68a;
+        }
+
+        .product-img {
+            background: #ffedd5;
+            height: 150px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #b45309;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .price {
+            font-weight: 800;
+            color: #d97706;
+            font-size: 1.2rem;
+        }
+
+        .res-form {
+            background: #fffbeb;
+            padding: 20px;
+            border-radius: 24px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 30px;
+            border: 1px solid #fed7aa;
+            background: white;
+        }
+
+        .menu-category {
+            margin: 30px 0;
+        }
+
+        .menu-category h3 {
+            font-size: 1.6rem;
+            color: #b45309;
+            margin-bottom: 20px;
+            border-left: 5px solid #f59e0b;
+            padding-left: 16px;
+        }
+
+        .essay-block {
+            background: #fef9e6;
+            border-left: 8px solid #ea580c;
+            padding: 20px 25px;
+            border-radius: 20px;
+            text-align: justify;
+            margin: 20px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .gallery-item {
+            background: #ffedd5;
+            border-radius: 20px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #78350f;
+            font-size: 1.1rem;
+        }
+
+        .job-card {
+            background: #fffbeb;
+            padding: 18px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #fde68a;
+        }
+
+        .blog-post {
+            border-bottom: 1px solid #fed7aa;
+            padding: 20px 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 20px 0 20px 0;
+            color: #b45309;
+            border-left: 6px solid #f59e0b;
+            padding-left: 18px;
+        }
+
+        @media (max-width: 750px) {
+            .page-container {
+                padding: 20px;
+                margin: 20px;
+            }
+
+            .main-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="logo">
+        <h1>Jay's Restaurant</h1>
+        <p>Authentic Asian Fusion & Modern Comfort Food</p>
+    </div>
+    <div class="nav-menu">
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="menu">Menu</a>
+        <a href="#" data-page="reservations">Reservations</a>
+        <a href="#" data-page="about">About Us</a>
+        <a href="#" data-page="contact">Contact</a>
+        <a href="#" data-page="careers">Careers</a>
+        <a href="#" data-page="blog">Blog</a>
+       
+    </div>
+</header>
+
+<main class="page-container" id="main-content">
+
+    <div id="home-page" class="page-content">
+        <div class="hero">
+            <div class="two-col">
+                <div class="text-col">
+                    <p><strong>Welcome to Jay's Restaurant</strong><br>Located in the heart of Cyberjaya, Jay's Restaurant brings together the bold flavors of Southeast Asia with a contemporary dining experience. Since 2018, we have served students, professionals, and families with our signature dishes inspired by Malaysian, Thai, and Indonesian cuisines. Our chefs use only the freshest local ingredients to create wholesome meals that celebrate tradition and innovation.</p>
+                    <p style="margin-top: 15px;">At Jay's Restaurant, we believe dining is about connection. Whether you are hosting a business lunch, a casual dinner with friends, or a special celebration, our cozy ambiance and attentive service make every visit memorable. We also offer catering for corporate events and private parties. As part of Limkokwing University's entrepreneurship ecosystem, we support young talent and often collaborate with ICT students for digital marketing projects. Come taste the difference at Jay's – where every dish tells a story.</p>
+                </div>
+                <div class="img-col">
+                    <div class="img-placeholder">Signature Molibe</div>
+                    <div class="img-placeholder">Grilled Puleng</div>
+                    <div class="img-placeholder">Dining Lerato</div>
+                </div>
+            </div>
+        </div>
+        <div style="background: #fffbeb; padding: 20px; border-radius: 20px; margin: 20px 0; display: flex; justify-content: space-between; flex-wrap: wrap;">
+            <div><strong>Contact:</strong> +603 8319 2288 | 42, Persiaran Multimedia, Cyberjaya</div>
+            <div>
+                <span style="background:#fde68a; padding:5px 12px; border-radius:30px;">Facebook</span>
+                <span style="background:#fde68a; padding:5px 12px; border-radius:30px;">Instagram</span>
+                <span style="background:#fde68a; padding:5px 12px; border-radius:30px;">LinkedIn</span>
+                <span style="background:#fde68a; padding:5px 12px; border-radius:30px;">X</span>
+                <span style="background:#fde68a; padding:5px 12px; border-radius:30px;">WhatsApp</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="menu-page" class="page-content" style="display:none;">
+        <h2 style="color:#b45309; border-left: 5px solid #f59e0b; padding-left: 16px; font-size: 2rem;">Our Signature Menu</h2>
+        
+        <div class="menu-category">
+            <h3>Appetizers</h3>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><img src="spring rolls.webp" alt="plate"></div>
+                    <h3>Thai Spring Rolls (5pcs)</h3>
+                    <p class="price">RM 12.90</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="grilled.webp" alt="restaurant interior"></div>
+                    <h3>Otak-Otak (Grilled fish cake)</h3>
+                    <p class="price">RM 9.90</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80" alt="plate"></div>
+                    <h3>Papaya Salad (Som Tam)</h3>
+                    <p class="price">RM 11.90</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reservations-page" class="page-content" style="display:none;">
+        <h2 style="color:#b45309;">Book a Table at Jay's Restaurant</h2>
+        <p style="margin-bottom: 20px; color: #7c4a2a;">Reserve your table online and enjoy an unforgettable dining experience. We look forward to serving you!</p>
+        <div class="res-form">
+            <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name" id="res-name"></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="Email address" id="res-email"></div>
+            <div class="form-group"><label>Phone</label><input type="text" placeholder="Phone number" id="res-phone"></div>
+            <div class="form-group"><label>Date & Time</label><input type="datetime-local" id="res-datetime"></div>
+            <div class="form-group"><label>Number of guests</label>
+                <select id="res-guests">
+                    <option>1 guest</option>
+                    <option>2 guests</option>
+                    <option>3 guests</option>
+                    <option>4 guests</option>
+                    <option>5 guests</option>
+                    <option>6 guests</option>
+                    <option>7 guests</option>
+                    <option>8 guests</option>
+                    <option>9 guests</option>
+                    <option>10+ guests</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Special Requests</label><textarea rows="2" placeholder="Any dietary requirements, allergies, or special occasions?"></textarea></div>
+            <button class="btn-order" id="fake-reserve">Request Reservation</button>
+            <p id="res-message" style="margin-top: 12px;"></p>
+        </div>
+        <div style="margin-top: 30px; padding: 20px; background: #fef9e6; border-radius: 20px; text-align: center;">
+            <p><strong>Private Dining Available</strong><br>For groups of 15 or more, please call us directly at +603 8319 2288</p>
+        </div>
+    </div>
+
+
+    <div id="about-page" class="page-content" style="display:none;">
+        <h2 style="color:#b45309;">Our Story & Commitment</h2>
+        <div style="margin: 20px 0;">
+            <img src="jays.jpg" alt="Restaurant interior" style="width: 100%; height: 250px; object-fit: cover; border-radius: 20px;">
+        </div>
+        <p style="margin-top: 15px;">Jay's Restaurant was founded in 2018 by Chef Jay, a visionary passionate about blending traditional Malaysian recipes with modern culinary techniques. What started as a small street-food stall grew into a beloved dining destination in Cyberjaya. We are proud to be part of Limkokwing University's community, often hosting student events and collaborating with the Faculty of ICT for digital innovation projects.</p>
+        <p style="margin-top: 15px;">Our mission is simple: serve authentic, high-quality comfort food while supporting sustainable sourcing. All our suppliers are local farmers and ethical producers. We also provide training for aspiring young chefs, making us more than a restaurant — a hub for culinary creativity and entrepreneurship.</p>
+        <div style="background:#fffbeb; padding: 15px; border-radius: 20px; margin-top: 20px;">
+            <strong>Awards:</strong> Best Asian Fusion Restaurant 2023, Top 10 Family Friendly (2024), Halal Certified Excellence 2024
+        </div>
+        <div style="display: flex; gap: 20px; margin-top: 25px; flex-wrap: wrap;">
+            <div style="flex:1; background: #fff6e8; padding: 15px; border-radius: 20px; text-align: center;">
+                <h3 style="color: #b45309;">50+</h3>
+                <p>Daily Customers</p>
+            </div>
+            <div style="flex:1; background: #fff6e8; padding: 15px; border-radius: 20px; text-align: center;">
+                <h3 style="color: #b45309;">30+</h3>
+                <p>Signature Dishes</p>
+            </div>
+            <div style="flex:1; background: #fff6e8; padding: 15px; border-radius: 20px; text-align: center;">
+                <h3 style="color: #b45309;">20+</h3>
+                <p>Team Members</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact-page" class="page-content" style="display:none;">
+        <h2 style="color:#b45309;">Get in Touch</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 20px;">
+            <div style="flex:1; background:#fef9e6; padding: 25px; border-radius: 24px;">
+                <h3 style="color:#b45309; margin-bottom: 20px;">Contact Information</h3>
+                <p style="margin-bottom: 15px;"><strong>Address:</strong><br>Maseru,Lesotho Sea-Point</p>
+                <p style="margin-bottom: 15px;"><strong>Phone:</strong><br>+266 56404091</p>
+                <p style="margin-bottom: 15px;"><strong>WhatsApp:</strong><br>+266 62876966</p>
+                <p style="margin-bottom: 15px;"><strong>Email:</strong><br>hello@jaysrestaurant.my</p>
+                <p><strong>Hours:</strong><br>Tuesday - Sunday: 11AM - 10PM<br>Monday: Closed</p>
+            </div>
+            <div style="flex:1;">
+                <div class="res-form">
+                    <h3 style="color:#b45309; margin-bottom: 15px;">Send Us a Message</h3>
+                    <div class="form-group"><input type="text" placeholder="Your Name" id="contact-name"></div>
+                    <div class="form-group"><input type="email" placeholder="Email Address" id="contact-email"></div>
+                    <div class="form-group"><input type="text" placeholder="Subject" id="contact-subject"></div>
+                    <div class="form-group"><textarea rows="4" placeholder="Your Message..."></textarea></div>
+                    <button class="btn-order" id="send-message">Send Message</button>
+                    <p id="contact-message" style="margin-top: 12px;"></p>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 30px; background: #ffedd5; padding: 20px; border-radius: 24px; text-align: center;">
+            <p><strong>Follow Us on Social Media</strong></p>
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
+                <span style="background:#f59e0b; padding:8px 20px; border-radius:30px; color:white;">Facebook</span>
+                <span style="background:#f59e0b; padding:8px 20px; border-radius:30px; color:white;">Instagram</span>
+                <span style="background:#f59e0b; padding:8px 20px; border-radius:30px; color:white;">Twitter</span>
+                <span style="background:#f59e0b; padding:8px 20px; border-radius:30px; color:white;">TikTok</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div id="gallery-page" class="page-content" style="display:none;">
+        <h2 style="color:#b45309;">Photo Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">Nasi Lemak</div>
+            <div class="gallery-item">Satay Platter</div>
+            <div class="gallery-item">Tom Yum Noodles</div>
+            <div class="gallery-item">Cozy Dining Area</div>
+            <div class="gallery-item">Dessert Corner</div>
+            <div class="gallery-item">Chef's Special</div>
+        </div>
+    </div>
+
+    <!-- CAREERS PAGE -->
+    <div id="careers-page" class="page-content" style="display:none;">
+        <h2 style="color:#b45309;">Join Our Team</h2>
+        <div class="job-card"><h3>Line Cook</h3><p>Full-time | Cyberjaya | Experience with Asian cuisine preferred.</p><button class="btn-order" style="padding:5px 20px;">Apply Now</button></div>
+        <div class="job-card"><h3>Service Crew</h3><p>Part-time / Full-time | Friendly personality, training provided.</p><button class="btn-order" style="padding:5px 20px;">Apply Now</button></div>
+        <div class="job-card"><h3>Digital Marketing Intern</h3><p>For Limkokwing students | Social media & content creation.</p><button class="btn-order" style="padding:5px 20px;">Apply Now</button></div>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div id="blog-page" class="page-content" style="display:none;">
+        <h2 style="color:#b45309;">Jay's Kitchen Stories</h2>
+        <div class="blog-post"><h3>The Secret Behind Perfect Satay</h3><p>Discover how our signature peanut sauce is made with 12 spices...</p><span style="color:#d97706;">Read more →</span></div>
+        <div class="blog-post"><h3>Why Local Ingredients Matter</h3><p>We partner with farmers in Selangor for freshest produce daily...</p><span style="color:#d97706;">Read more →</span></div>
+        <div class="blog-post"><h3>Jay's Collaboration with Limkokwing</h3><p>How ICT students help us build our digital presence and online ordering system...</p><span style="color:#d97706;">Read more →</span></div>
+    </div>
+</main>
+
+<footer class="global-footer">
+    <div>Jay's Restaurant © 2026 | 42, Persiaran Multimedia, Cyberjaya | +603 8319 2288 | hello@jaysrestaurant.my</div>
+    <div class="social-footer" style="margin-top: 12px;"><span>Facebook</span> <span>Instagram</span> <span>LinkedIn</span> <span>X</span> <span>WhatsApp</span></div>
+    <p style="margin-top: 12px;">Complete Multi-Page Website | All pages functional | Exam Project - Limkokwing University</p>
+</footer>
+
+<script>
+    // Page switching
+    const pages = {
+        home: document.getElementById('home-page'), menu: document.getElementById('menu-page'),
+        reservations: document.getElementById('reservations-page'), about: document.getElementById('about-page'),
+        contact: document.getElementById('contact-page'), gallery: document.getElementById('gallery-page'),
+        careers: document.getElementById('careers-page'), blog: document.getElementById('blog-page')
+    };
+
+    function showPage(pageId) {
+        for (let key in pages) if (pages[key]) pages[key].style.display = 'none';
+        if (pages[pageId]) pages[pageId].style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-menu a[data-page]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            showPage(page);
+        });
+    });
+
+    // Default home visible
+    showPage('home');
+
+    // Reservation demo
+    const reserveBtn = document.getElementById('fake-reserve');
+    if (reserveBtn) {
+        reserveBtn.addEventListener('click', () => {
+            const name = document.getElementById('res-name')?.value;
+            const msg = document.getElementById('res-message');
+            if (!name) msg.innerHTML = "Please enter your name.";
+            else msg.innerHTML = "Reservation request sent! We'll contact you soon.";
+        });
+    }
+
+    // Contact form demo
+    const sendBtn = document.getElementById('send-message');
+    if (sendBtn) {
+        sendBtn.addEventListener('click', () => {
+            const name = document.getElementById('contact-name')?.value;
+            const msg = document.getElementById('contact-message');
+            if (!name) msg.innerHTML = "Please enter your name.";
+            else msg.innerHTML = "Message sent successfully! We'll get back to you soon.";
+        });
+    }
+</script>
+</body>
+</html>
